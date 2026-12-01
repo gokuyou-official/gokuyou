@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+  <title>夢の軌跡を、ここに。</title>
+  <link href="https://gokuyou-official.github.io/gokuyou/"/>
+  <link rel="self" href="https://gokuyou-official.github.io/gokuyou/feed.xml"/>
+  <id>https://gokuyou-official.github.io/gokuyou/</id>
+  <updated>2026-11-28T23:00:00+09:00</updated>
+  <author><name>御供養</name></author>
+  <entry>
+    <title>夢を諦めたのに、テレビの同業者に嫉妬してしまう夜</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/dream-jealous-tv.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/dream-jealous-tv.html</id>
+    <updated>2026-11-28T23:00:00+09:00</updated>
+    <summary>夢を諦めたはずなのに、テレビで同じ道の人を見ると「俺の方が」と思ってしまう。誰にも言えないその気持ちについて書きました。</summary>
+  </entry>
+  <entry>
+    <title>相方からAI方に変えてみた 第4回「客席を、数えはじめた」</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/aikata-04.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/aikata-04.html</id>
+    <updated>2026-11-08T23:52:47+00:00</updated>
+    <summary>サイトに来た人を数える係を作り、同じ説明を2回していたページを直した1週間。AIと組んだ試行錯誤の記録、連載の第4回。</summary>
+  </entry>
+  <entry>
+    <title>相方からAI方に変えてみた 第3回「終電に、怒られる」</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/aikata-03.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/aikata-03.html</id>
+    <updated>2026-11-06T07:54:24+00:00</updated>
+    <summary>終電アラームの文面を15分で6回直し、金言を黒と金の画像にした1週間。AIと組んだ試行錯誤の記録、連載の第3回。</summary>
+  </entry>
+  <entry>
+    <title>相方からAI方に変えてみた 第2回「相方が、勝手に舞台に出た」</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/aikata-02.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/aikata-02.html</id>
+    <updated>2026-11-06T07:54:24+00:00</updated>
+    <summary>AIと組んでサイトを作り直した1週間。確認する前に記事が公開されていた日、気取った言葉を全部書き直した日の記録。連載の第2回。</summary>
+  </entry>
+  <entry>
+    <title>夢を諦めた人に読んでほしい</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/letter.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/letter.html</id>
+    <updated>2026-10-25T10:25:01+09:00</updated>
+    <summary>私は、夢を諦めました。あんなに高らかに宣言したのに。夢を諦めた人に向けて書いた文章です。</summary>
+  </entry>
+  <entry>
+    <title>仕事しながら夢を追う時間がない人へ</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/dream-after-work.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/dream-after-work.html</id>
+    <updated>2026-10-25T10:10:51+09:00</updated>
+    <summary>仕事が終わると何もしたくない。夢は休みの日にまとめてやろうとして、何か月も経っている人へ。働きながら夢を続けるための、小さな時間の使い方。</summary>
+  </entry>
+  <entry>
+    <title>夢を諦めたことを後悔している夜に</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/dream-regret.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/dream-regret.html</id>
+    <updated>2026-10-22T08:29:59+09:00</updated>
+    <summary>夢を諦めたことを後悔して眠れない夜に。後悔との付き合い方と、今日からできる小さな一歩を書きました。</summary>
+  </entry>
+  <entry>
+    <title>相方からAI方に変えてみた 第1回「半年、売上ゼロでした」</title>
+    <link href="https://gokuyou-official.github.io/gokuyou/pages/aikata-01.html"/>
+    <id>https://gokuyou-official.github.io/gokuyou/pages/aikata-01.html</id>
+    <updated>2026-10-02T11:20:24+00:00</updated>
+    <summary>元芸人が、相方の代わりにAIと組んでみた。半年で4つのプロダクトを作り、売上はゼロ。うまくいかなかった日も含めて記録する連載の第1回。</summary>
+  </entry>
+</feed>
