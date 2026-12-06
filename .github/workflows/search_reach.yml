@@ -33,3 +33,13 @@ jobs:
           curl -s -m 20 -A "$UA" 'https://html.duckduckgo.com/html/?q=site%3Agokuyou-official.github.io' -o ddg.html || true
           echo "DDG hits: $(grep -o 'gokuyou-official\.github\.io/gokuyou[^"<& ]*' ddg.html | sort -u | wc -l)"
           grep -o 'gokuyou-official\.github\.io/gokuyou[^"<& ]*' ddg.html | sort -u | head -20
+
+      - name: Web archive (無料・アカウント不要で全ページの保存を依頼。検索エンジンが参照する外部の記録を増やす)
+        run: |
+          curl -s -m 20 https://gokuyou-official.github.io/gokuyou/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
+          echo "URLs: $(wc -l < urls.txt)"
+          while read u; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 60 "https://web.archive.org/save/$u" || echo ERR)
+            echo "ARCHIVE $u -> $code"
+            sleep 8
+          done < urls.txt
