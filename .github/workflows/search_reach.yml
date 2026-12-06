@@ -1,0 +1,35 @@
+name: Search Reach (ping + index check)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 22 * * *'   # 毎日 7:17 JST
+
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Blog ping (無料・アカウント不要の更新通知)
+        run: |
+          SITE="https://gokuyou-official.github.io/gokuyou/"
+          FEED="https://gokuyou-official.github.io/gokuyou/feed.xml"
+          BODY="<?xml version=\"1.0\"?><methodCall><methodName>weblogUpdates.extendedPing</methodName><params><param><value>夢の軌跡を、ここに。</value></param><param><value>${SITE}</value></param><param><value>${SITE}</value></param><param><value>${FEED}</value></param></params></methodCall>"
+          for url in \
+            https://rpc.pingomatic.com/ \
+            https://blog.goo.ne.jp/XMLRPC \
+            http://ping.dendou.jp/ \
+            http://ping.blo.gs/ \
+            http://rpc.weblogs.com/RPC2 ; do
+            code=$(curl -s -o /tmp/r.txt -w '%{http_code}' -m 20 -H 'Content-Type: text/xml' --data "$BODY" "$url" || echo ERR)
+            echo "PING $url -> $code $(head -c 160 /tmp/r.txt | tr '\n' ' ')"
+          done
+
+      - name: Index check (Bing / DuckDuckGo)
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          curl -s -m 20 -A "$UA" 'https://www.bing.com/search?q=site%3Agokuyou-official.github.io&setlang=ja' -o bing.html || true
+          echo "BING hits (gokuyou URLs): $(grep -o 'gokuyou-official\.github\.io/gokuyou[^"<& ]*' bing.html | sort -u | wc -l)"
+          grep -o 'gokuyou-official\.github\.io/gokuyou[^"<& ]*' bing.html | sort -u | head -20
+          curl -s -m 20 -A "$UA" 'https://html.duckduckgo.com/html/?q=site%3Agokuyou-official.github.io' -o ddg.html || true
+          echo "DDG hits: $(grep -o 'gokuyou-official\.github\.io/gokuyou[^"<& ]*' ddg.html | sort -u | wc -l)"
+          grep -o 'gokuyou-official\.github\.io/gokuyou[^"<& ]*' ddg.html | sort -u | head -20
