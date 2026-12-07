@@ -36,8 +36,18 @@ jobs:
 
       - name: Web archive (無料・アカウント不要で全ページの保存を依頼。検索エンジンが参照する外部の記録を増やす)
         run: |
-          curl -s -m 20 https://gokuyou-official.github.io/gokuyou/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
-          echo "URLs: $(wc -l < urls.txt)"
+          # 毎朝全ページを保存すると、その巡回が御供養の閲覧数に毎日17件ほど混ざり、本物の訪問者が見分けられなくなる。
+          # そのため、sitemap の更新日が直近2日以内のページ（新しく公開・更新したページ）だけ保存を依頼する。手動実行時は全ページ。
+          curl -s -m 20 https://gokuyou-official.github.io/gokuyou/sitemap.xml > sm.xml
+          SINCE=$(TZ=Asia/Tokyo date -d '2 days ago' +%Y-%m-%d)
+          python3 - "$SINCE" "${{ github.event_name }}" <<'PY' > urls.txt
+          import re, sys
+          since, ev = sys.argv[1], sys.argv[2]
+          for loc, mod in re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', open('sm.xml').read()):
+              if ev == 'workflow_dispatch' or mod[:10] >= since:
+                  print(loc)
+          PY
+          echo "URLs (lastmod >= $SINCE or manual): $(wc -l < urls.txt)"
           while read u; do
             code=$(curl -s -o /dev/null -w '%{http_code}' -m 60 "https://web.archive.org/save/$u" || echo ERR)
             echo "ARCHIVE $u -> $code"
