@@ -15,4 +15,8 @@ https://gokuyou-official.github.io/gokuyou/
 - [応援してくれた親に、夢を諦めたことをまだ言えていない](https://gokuyou-official.github.io/gokuyou/pages/dream-tell-parents.html)
 - [同級生の結婚式の帰り道、自分だけ取り残された気がした](https://gokuyou-official.github.io/gokuyou/pages/dream-classmates-wedding.html)
 - [夢を諦めてから、休みの日にやることがない](https://gokuyou-official.github.io/gokuyou/pages/dream-nothing-to-do.html)
+- [相方からAI方に変えてみた 第1回「半年、売上ゼロでした」](https://gokuyou-official.github.io/gokuyou/pages/aikata-01.html)
+- [相方からAI方に変えてみた 第2回「相方が、勝手に舞台に出た」](https://gokuyou-official.github.io/gokuyou/pages/aikata-02.html)
+- [相方からAI方に変えてみた 第3回「終電に、怒られる」](https://gokuyou-official.github.io/gokuyou/pages/aikata-03.html)
+- [相方からAI方に変えてみた 第4回「客席を、数えはじめた」](https://gokuyou-official.github.io/gokuyou/pages/aikata-04.html)
 - [カレンダー](https://gokuyou-official.github.io/gokuyou/pages/calendar.html)
