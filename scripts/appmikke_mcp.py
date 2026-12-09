@@ -35,3 +35,16 @@ elif mode == "call":
     sid = session(url)
     _, res = rpc(url, "tools/call", {"name":name,"arguments":args}, sid, 3)
     print(json.dumps(res, ensure_ascii=False)[:6000])
+
+elif mode == "callfile":
+    import base64
+    url, name, path = sys.argv[2], sys.argv[3], sys.argv[4]
+    args = json.load(open(path, encoding="utf-8"))
+    if "screenshot_path" in args:
+        args["screenshot_base64"] = base64.b64encode(open(args.pop("screenshot_path"),"rb").read()).decode()
+    sid = session(url)
+    _, res = rpc(url, "tools/call", {"name":name,"arguments":args}, sid, 3)
+    out = json.dumps(res, ensure_ascii=False)
+    print(out[:6000])
+    import os
+    os.makedirs("out", exist_ok=True)
