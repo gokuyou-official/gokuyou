@@ -1,12 +1,15 @@
-import json, sys, urllib.request
+import json, sys, urllib.request, urllib.error
 def rpc(url, method, params=None, sid=None, rid=1):
     body = {"jsonrpc":"2.0","id":rid,"method":method}
     if params is not None: body["params"]=params
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-        headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream","MCP-Protocol-Version":"2025-06-18", **({"Mcp-Session-Id":sid} if sid else {})})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        s = r.headers.get("Mcp-Session-Id") or sid
-        raw = r.read().decode()
+        headers={"User-Agent":"Mozilla/5.0 (compatible; gokuyou-mcp/1.0)","Content-Type":"application/json","Accept":"application/json, text/event-stream","MCP-Protocol-Version":"2025-06-18", **({"Mcp-Session-Id":sid} if sid else {})})
+    try:
+        r = urllib.request.urlopen(req, timeout=60)
+    except urllib.error.HTTPError as e:
+        print("HTTP", e.code, method, e.read().decode()[:1500]); raise SystemExit(1)
+    s = r.headers.get("Mcp-Session-Id") or sid
+    raw = r.read().decode()
     if raw.startswith("event:") or "\ndata:" in raw or raw.startswith("data:"):
         raw = "\n".join(l[5:].strip() for l in raw.splitlines() if l.startswith("data:"))
     return s, (json.loads(raw) if raw.strip() else {})
@@ -14,7 +17,7 @@ def session(url):
     sid, init = rpc(url, "initialize", {"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"gokuyou-actions","version":"1"}})
     try:
         req = urllib.request.Request(url, data=json.dumps({"jsonrpc":"2.0","method":"notifications/initialized"}).encode(), method="POST",
-            headers={"Content-Type":"application/json","Accept":"application/json, text/event-stream", **({"Mcp-Session-Id":sid} if sid else {})})
+            headers={"User-Agent":"Mozilla/5.0 (compatible; gokuyou-mcp/1.0)","Content-Type":"application/json","Accept":"application/json, text/event-stream", **({"Mcp-Session-Id":sid} if sid else {})})
         urllib.request.urlopen(req, timeout=30).read()
     except Exception as e: print("notify err", e)
     return sid
