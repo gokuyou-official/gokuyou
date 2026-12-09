@@ -1,0 +1,25 @@
+name: Listing Probe (read only)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'
+          for u in https://appmikke.com/publish https://tsukutta.app/ https://kojin.dev/ https://aipicks.jp/showcase/submit; do
+            echo "===== $u"
+            curl -sL -m 25 -A "$UA" -o p.html -w 'code=%{http_code} final=%{url_effective}\n' "$u"
+            python3 - <<'PY'
+          import re,html
+          s=open('p.html',encoding='utf-8',errors='ignore').read()
+          print('len',len(s))
+          for k in ['ログイン','login','Login','サインイン','sign in','Google','form','action=','input','api/','graphql','firebase','supabase','送信','申請','掲載']:
+              print(k, s.count(k))
+          for m in re.findall(r'<form[^>]*>',s)[:5]: print('FORM',m)
+          for m in re.findall(r'<input[^>]*>',s)[:15]: print('INPUT',m[:160])
+          for m in sorted(set(re.findall(r'https?://[a-zA-Z0-9.-]+\.(?:supabase\.co|firebaseio\.com|googleapis\.com|microcms\.io|formspree\.io|form\w*\.\w+)[^"\' ]*',s)))[:10]: print('API',m)
+          t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+          t=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\s+',' ',t)
+          print('TEXT',t[:1200])
+          PY
+          done
