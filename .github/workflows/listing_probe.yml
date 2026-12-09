@@ -1,14 +1,14 @@
 name: Listing Probe (read only)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {default: "list"}
+      url: {default: ""}
+      tool: {default: ""}
+      args: {default: "{}"}
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          curl -sL -m 25 https://appmikke.com/publish -o p.html
-          grep -oE 'href="[^"]*"' p.html | sort -u | grep -iE 'api|mcp|ai|guide|spec|llms' | head -20
-          for path in $(grep -oE 'href="/[^"]*"' p.html | sed 's/href="//;s/"//' | sort -u | grep -iE 'api|mcp|llms'); do
-            echo "===== $path"
-            curl -sL -m 25 "https://appmikke.com$path" | python3 -c "import sys,re,html;s=sys.stdin.read();t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S);t=html.unescape(re.sub(r'<[^>]+>',' ',t));print(re.sub(r'\s+',' ',t)[:4000])"
-          done
-          echo "===== llms.txt"; curl -sL -m 20 https://appmikke.com/llms.txt | head -80
+      - uses: actions/checkout@v4
+      - run: python3 scripts/appmikke_mcp.py "${{ inputs.mode }}" "${{ inputs.url }}" "${{ inputs.tool }}" '${{ inputs.args }}'
