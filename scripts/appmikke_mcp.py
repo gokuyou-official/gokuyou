@@ -44,7 +44,14 @@ elif mode == "callfile":
         args["screenshot_base64"] = base64.b64encode(open(args.pop("screenshot_path"),"rb").read()).decode()
     sid = session(url)
     _, res = rpc(url, "tools/call", {"name":name,"arguments":args}, sid, 3)
+    import re, subprocess
     out = json.dumps(res, ensure_ascii=False)
-    print(out[:6000])
-    import os
-    os.makedirs("out", exist_ok=True)
+    secrets = sorted(set(re.findall(r'https://appmikke\.com/[^"\\ ]*(?:manage|claim|token)[^"\\ ]*', out)))
+    red = out
+    for u in secrets: red = red.replace(u, "[REDACTED]")
+    red = re.sub(r'(management[^"]*"\s*:\s*")[^"]+', r'\1[REDACTED]', red)
+    print(red[:6000])
+    m = re.findall(r'"management_url"\s*:\s*"([^"]+)"', out.replace('\\"','"'))
+    payload = json.dumps({"management_url": m[:1], "links": secrets[:3]}).encode()[:440]
+    enc = subprocess.run(["openssl","pkeyutl","-encrypt","-pubin","-inkey","scripts/appmikke_pub.pem","-pkeyopt","rsa_padding_mode:oaep"], input=payload, capture_output=True).stdout
+    import base64; print("ENC", base64.b64encode(enc).decode())
