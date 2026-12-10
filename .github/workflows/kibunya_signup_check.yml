@@ -1,0 +1,14 @@
+name: KIBUNYA signup check (no account is created)
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          K=AIzaSyAUbgIu2bsYHsUreMBHhgXK0yGx2negtF8
+          echo "== email signup (weak password -> must fail before creating)"
+          curl -s -m 20 -H 'Content-Type: application/json' -d '{"email":"check@example.invalid","password":"1"}' "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$K" | tr -d '\n' | head -c 400; echo
+          echo "== project config"
+          curl -s -m 20 "https://identitytoolkit.googleapis.com/v1/projects?key=$K" | tr -d '\n' | head -c 600; echo
+          echo "== app store"
+          curl -s -m 20 "https://itunes.apple.com/lookup?id=6766822899&country=jp" | python3 -c "import sys,json;d=json.load(sys.stdin);r=(d.get('results') or [{}])[0];print('resultCount',d.get('resultCount'),'version',r.get('version'),'released',r.get('currentVersionReleaseDate'),'minOS',r.get('minimumOsVersion'))"
