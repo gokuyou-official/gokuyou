@@ -56,7 +56,7 @@ jobs:
       - name: Site stats (views)
         shell: python
         run: |
-          import json, urllib.request, urllib.error
+          import json, urllib.request, urllib.error, collections
           try:
             with urllib.request.urlopen('https://creative-kataifi-48adb2.netlify.app/.netlify/functions/stats', timeout=30) as r:
               d = json.load(r)
@@ -64,6 +64,12 @@ jobs:
             print(f"::notice::やらかし 閲覧数 週ごと(3週前→今週): {' / '.join(map(str, d['yarakashi_views']))}（今日 {d['yarakashi_today']}）")
             top = sorted(d['gokuyou_pages_7d'].items(), key=lambda x: -x[1])[:5]
             print('::notice::御供養 直近7日のよく見られたページ: ' + (', '.join(f'{p} {c}' for p, c in top) or 'なし'))
+            # 12/10 から、外部サイトから来た閲覧はページ名に「?from=ドメイン」が付いて記録される（上の上位5件には出ないことがあるため、全件を数える）
+            src = collections.Counter()
+            for p, c in d['gokuyou_pages_7d'].items():
+              if '?from=' in p:
+                src[p.split('?from=', 1)[1]] += c
+            print('::notice::御供養 直近7日 どこから来たか(from=): ' + (', '.join(f'{h} {c}' for h, c in src.most_common()) or 'なし（0件）'))
             print(f"::notice::自動確認・ロボットとして除外した閲覧(28日): {d.get('excluded_bots')}")
             rec = d.get('yarakashi_recent') or []
             print('::notice::やらかし 直近の閲覧(日時/端末/流入元): ' + ' | '.join(f"{r['at']} {r['device']} {r['from']}" for r in rec[:25]))
