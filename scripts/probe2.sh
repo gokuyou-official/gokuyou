@@ -1,5 +1,17 @@
 set +e
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
-curl -sL -m 25 -A "$UA" https://findupapp.com/ja/submit -o s.html; echo "len $(wc -c < s.html)"
-python3 -c "import re,html;s=open('s.html',errors='ignore').read();t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S);t=html.unescape(re.sub(r'<[^>]+>',' ',t));print(re.sub(r'\s+',' ',t)[:1200])"
-for c in $(grep -oE '/_next/static/chunks/app/[^"]*submit[^"]+\.js' s.html | sort -u); do curl -s -m 20 "https://findupapp.com$c" -o c.js; echo "== $c $(wc -c < c.js)"; grep -oE '.{0,200}(/api/|fetch\().{0,260}' c.js | head -8; grep -oE 'createServerReference\)?\("[0-9a-f]+"' c.js | head; done
+check(){ base=$1; key=$2; t=$3; r=$(curl -s -m 20 "$base/rest/v1/$t?select=*&limit=50" -H "apikey: $key" -H "Authorization: Bearer $key"); python3 - "$t" "$r" <<'PY'
+import sys,json
+t,r=sys.argv[1],sys.argv[2]
+try:
+  d=json.loads(r)
+except Exception: print(t,'NONJSON',r[:120]); sys.exit()
+if isinstance(d,list):
+  cols=sorted({k for row in d for k in row})
+  emails=sum(1 for row in d for v in row.values() if isinstance(v,str) and '@' in v and '.' in v.split('@')[-1])
+  print(t,'ROWS_VISIBLE',len(d),'COLS',cols,'EMAIL_LIKE_VALUES',emails)
+else: print(t,'DENIED/ERR',str(d)[:160])
+PY
+}
+for t in events kingen_submissions page_views profiles public_steps today_steps records; do check https://fnxzkkzcveujonysoxtp.supabase.co "" $t; done
+echo ---- yarakashi
+for t in records tonight_state push_subscriptions page_views profiles; do check https://vktzbishexpahdmvvwcb.supabase.co "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrdHpiaXNoZXhwYWhkbXZ2d2NiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyMjkxODksImV4cCI6MjA5MzgwNTE4OX0.S8gWP0oEd63BYLLqPvmdV0OT9yUpH-locooZsQcVNqs" $t; done
