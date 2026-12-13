@@ -11,15 +11,19 @@ jobs:
           UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
           for u in ${{ inputs.urls }}; do
             echo "===== $u"
-            curl -sL -m 25 -A "$UA" -o p.html -w 'code=%{http_code} final=%{url_effective}\n' "$u" || true
+            rm -f p.html; touch p.html; curl -sL -m 25 -A "$UA" -o p.html -w 'code=%{http_code} final=%{url_effective}\n' "$u" || true
             python3 - <<'PY'
           import re,html
           s=open('p.html',encoding='utf-8',errors='ignore').read()
           low=s.lower()
           print('len',len(s),'| login',low.count('login')+s.count('ログイン'),'| google',s.count('Google'),'| form',low.count('<form'),'| input',low.count('<input'),'| mcp',low.count('mcp'),'| api',low.count('/api/'))
           for m in sorted(set(re.findall(r'href="([^"]*(?:submit|post|publish|new|register|entry|toukou|keisai|apply|form|launch|add)[^"]*)"',s,re.I)))[:12]: print('LINK',m[:140])
+          for m in re.findall(r'<form[^>]*>',s)[:5]: print('FORM',m[:300])
+          for m in re.findall(r'<(?:input|textarea|select)[^>]*>',s)[:40]: print('FIELD',m[:220])
+          for m in sorted(set(re.findall(r'https://docs\.google\.com/forms/[^"\' <]+',s)))[:3]: print('GFORM',m)
+          for m in sorted(set(re.findall(r'["\'](/api/[^"\']+)',s)))[:10]: print('API',m)
           t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
           t=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\s+',' ',t)
-          print('TEXT',t[:700])
+          print('TEXT',t[:1500])
           PY
           done
