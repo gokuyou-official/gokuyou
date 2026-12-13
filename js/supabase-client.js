@@ -53,8 +53,11 @@
           var session = result && result.data ? result.data.session : null;
 
           // 管理者フラグ設定（GA4フィルター用）
-          if (session && session.user && session.user.email === 'sk19880328@gmail.com') {
-            localStorage.setItem('gokuyou-admin', '1');
+          if (session && session.user && session.user.email && window.crypto && crypto.subtle) {
+            crypto.subtle.digest('SHA-256', new TextEncoder().encode('gokuyou-owner:' + session.user.email.trim().toLowerCase())).then(function (buf) {
+              var hex = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+              if (hex === 'e527cbbc92752d0b950b84bfa6f62b5e71ef8646cb42de185e16e6c0e1ad0204') { localStorage.setItem('gokuyou-admin', '1'); }
+            }).catch(function () {});
           }
 
           // サイドバーのナビリンク（navLinkは<a>要素のため入れ子にならないよう直接設定）
