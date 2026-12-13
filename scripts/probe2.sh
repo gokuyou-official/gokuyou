@@ -12,6 +12,6 @@ if isinstance(d,list):
 else: print(t,'DENIED/ERR',str(d)[:160])
 PY
 }
-for t in events kingen_submissions page_views profiles public_steps today_steps records; do check https://fnxzkkzcveujonysoxtp.supabase.co "" $t; done
+for t in events kingen_submissions page_views profiles public_steps today_steps records; do check https://fnxzkkzcveujonysoxtp.supabase.co "sb_publishable_DPH-TyxDCj6ynUIyoxdFgg_iNwHsBO8" $t; done
 echo ---- yarakashi
 for t in records tonight_state push_subscriptions page_views profiles; do check https://vktzbishexpahdmvvwcb.supabase.co "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrdHpiaXNoZXhwYWhkbXZ2d2NiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyMjkxODksImV4cCI6MjA5MzgwNTE4OX0.S8gWP0oEd63BYLLqPvmdV0OT9yUpH-locooZsQcVNqs" $t; done
