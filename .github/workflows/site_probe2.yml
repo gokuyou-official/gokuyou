@@ -1,0 +1,8 @@
+name: Site Probe 2 (read only)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/probe2.sh
